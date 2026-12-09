@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   Dual Theme Tokens: Dark Chocolate vs Cream-White (Zero-Jank Borderless)
+   ========================================================================== */
+
+.theme-dark {
+  --bg-page: #120b08;
+  --bg-header: #170e0a;
+  --bg-card: #22150e;
+  --bg-card-hover: #281911;
+  --bg-inset: #170e09;
+  --bg-inset-alt: #2b1a12;
+  --bg-chip: #311e14;
+  --bg-warn: rgba(180, 96, 28, 0.16);
+  --text-main: #fdf6ee;
+  --text-sub: #e6cdb5;
+  --text-muted: #b89578;
+  --text-accent: #fbbf24;
+  --text-accent-soft: #fde68a;
+  --text-success: #6ee7b7;
+  --text-danger: #fda4af;
+  --card-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.65);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(201, 110, 50, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 88% 16%, rgba(230, 157, 69, 0.1) 0%, transparent 44%),
+    #120b08;
+  color: var(--text-main);
+}
+
+.theme-light {
+  --bg-page: #faf4ec;
+  --bg-header: #f6efe6;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fffdf9;
+  --bg-inset: #f2e8dc;
+  --bg-inset-alt: #eadbc9;
+  --bg-chip: #efe3d5;
+  --bg-warn: rgba(217, 119, 36, 0.12);
+  --text-main: #24140d;
+  --text-sub: #543726;
+  --text-muted: #84624c;
+  --text-accent: #b45309;
+  --text-accent-soft: #92400e;
+  --text-success: #047857;
+  --text-danger: #be123c;
+  --card-shadow: 0 8px 24px -10px rgba(92, 52, 24, 0.12);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(235, 178, 118, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 88% 16%, rgba(217, 140, 68, 0.13) 0%, transparent 44%),
+    #faf4ec;
+  color: var(--text-main);
+}
+
+.surface-header {
+  background-color: var(--bg-header);
+  box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.25);
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease;
+}
+
+.surface-card:hover {
+  transform: translateY(-2px);
+  background-color: var(--bg-card-hover);
+}
+
+.hack-card-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.surface-inset {
+  background-color: var(--bg-inset);
+}
+
+.surface-chip {
+  background-color: var(--bg-chip);
+}
+
+/* Crisp static caramel gradient (GPU-friendly hover/active, zero idle paint cost) */
+.caramel-btn {
+  background: linear-gradient(135deg, #de822c 0%, #f5b449 55%, #e59035 100%);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease;
+}
+
+.caramel-btn:hover {
+  filter: brightness(1.06);
+}
+
+/* ==========================================================================
+   Casio fx-991ES Plus Hardware Shell
+   ========================================================================== */
+
+.lcd-screen {
+  background: linear-gradient(180deg, #d7ceb2 0%, #c6bc9d 100%);
+  box-shadow: inset 0 3px 8px rgba(32, 20, 10, 0.34);
+}
+
+.theme-dark .casio-body {
+  background: linear-gradient(165deg, #362218 0%, #24150f 55%, #1a0f0a 100%);
+  box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.78);
+}
+
+.theme-dark .casio-faceplate {
+  background: linear-gradient(180deg, #4b3123 0%, #3a2419 40%, #2c1b12 100%);
+}
+
+.theme-light .casio-body {
+  background: linear-gradient(165deg, #efe5d8 0%, #e1d2bf 55%, #d3c0a9 100%);
+  box-shadow:
+    0 20px 40px -14px rgba(82, 47, 22, 0.24),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+}
+
+.theme-light .casio-faceplate {
+  background: linear-gradient(180deg, #e5d7c6 0%, #d9c7b3 45%, #ccb79f 100%);
+}
+
+/* ==========================================================================
+   Lightweight GPU-Only Triggered Animations
+   ========================================================================== */
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lcdPop {
+  0% {
+    opacity: 0.5;
+    transform: translate3d(0, 2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes keyPulse {
+  0%, 100% {
+    transform: scale(1.04);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes gentleBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+}
+
+.animate-card-enter {
+  animation: cardEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-lcd-pop {
+  animation: lcdPop 0.14s ease-out;
+}
+
+.animate-correct {
+  animation: gentleBounce 0.28s ease-out;
+}
+
+.animate-wrong {
+  animation: gentleShake 0.28s ease-in-out;
+}
+
+.key-highlight {
+  box-shadow: 0 0 0 2px #fbbf24, 0 0 14px rgba(251, 191, 36, 0.85);
+  animation: keyPulse 0.8s ease-in-out infinite;
+  z-index: 10;
+}
